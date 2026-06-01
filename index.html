@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alvera Quin | Book Marketing Strategist</title>
+    <meta name="description" content="Research-driven book marketing strategy. I find why readers can't find your book, then show you exactly how to fix it.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        :root {
+            --bg-primary: #07090e;
+            --bg-secondary: #0c0f18;
+            --bg-card: #111422;
+            --bg-card-hover: #171b2c;
+            --accent: #b07845;
+            --accent-hover: #c48855;
+            --accent-light: #d4a87a;
+            --accent-subtle: rgba(176, 120, 69, 0.06);
+            --accent-border: rgba(176, 120, 69, 0.2);
+            --accent-glow: rgba(176, 120, 69, 0.08);
+            --text-primary: #ece7dc;
+            --text-secondary: #7e8299;
+            --text-muted: #3e4258;
+            --border: #1a1e30;
+            --border-hover: #252a40;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --max-width: 1100px;
+            --section-padding: clamp(5rem, 10vw, 8.5rem);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        /* ===== SCROLL PROGRESS ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            width: 0%;
+            z-index: 10000;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: var(--section-padding) 0;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        .label {
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .heading {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .subtext {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            max-width: 580px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(7, 9, 14, 0.94);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            border: 1px solid var(--accent-border) !important;
+            color: var(--accent) !important;
+            padding: 0.45rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 500 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .nav-cta:hover {
+            background: var(--accent) !important;
+            color: var(--bg-primary) !important;
+            border-color: var(--accent) !important;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+
+        .nav-overlay.active { display: block; }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(176, 120, 69, 0.15);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 60%);
+            animation: pulse 12s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+        }
+
+        .hero-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-line {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+            font-weight: 400;
+            line-height: 1.12;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.45s;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent-light);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            max-width: 540px;
+            margin: 0 auto 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.6s;
+        }
+
+        .hero-btn {
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.75s;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 1s;
+        }
+
+        .hero-scroll span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+            height: 30px;
+            background: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0% { top: -100%; }
+            50% { top: 100%; }
+            100% { top: 100%; }
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* IMAGE PLACEHOLDER 1 */
+        .portrait-wrapper {
+            position: relative;
+        }
+
+        .portrait-frame {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .portrait-frame::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            z-index: 2;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portrait-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, var(--bg-card) 0%, #0d1020 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .portrait-placeholder .initials {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--accent);
+            opacity: 0.5;
+            letter-spacing: 6px;
+        }
+
+        .portrait-placeholder .add-text {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .portrait-accent {
+            position: absolute;
+            top: 1.5rem;
+            left: -1rem;
+            width: calc(100% + 2rem);
+            height: calc(100% - 3rem);
+            border: 1px solid var(--accent-border);
+            border-radius: 6px;
+            z-index: -1;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.85;
+            margin-bottom: 1.3rem;
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .about-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .about-fact {
+            padding: 1rem 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .about-fact-label {
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .about-fact-value {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        /* ===== TRUST / WHY ME ===== */
+        .trust { text-align: center; }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+            text-align: left;
+        }
+
+        .trust-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2.2rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .trust-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+        }
+
+        .trust-card:hover::after { transform: scaleX(1); }
+
+        .trust-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            color: var(--accent);
+        }
+
+        .trust-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .trust-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* ===== WHAT YOU GET ===== */
+        .services {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .services-header .subtext { margin: 0 auto; }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .service-item {
+            display: grid;
+            grid-template-columns: 50px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+            padding: 1.8rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-card-hover);
+            transform: translateX(6px);
+        }
+
+        .service-num {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        .service-body h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+
+        .service-body p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* ===== PROCESS ===== */
+        .process-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .process-header .subtext { margin: 0 auto; }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .step-dot {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--accent-border);
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.3rem;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--accent);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .process-step:hover .step-dot {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        .process-step h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== PHILOSOPHY / IMAGE 2 ===== */
+        .philosophy {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .philosophy-text blockquote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--accent);
+        }
+
+        .philosophy-text p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* IMAGE PLACEHOLDER 2 */
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            z-index: 2;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-card) 0%, #0e1228 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .photo-placeholder .icon {
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0.4;
+        }
+
+        .photo-placeholder .add-text {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.2rem;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-info p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .contact-email {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-email:hover { color: var(--accent-hover); }
+
+        .contact-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2.2rem;
+            position: relative;
+        }
+
+        .contact-form-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 2rem;
+            right: 2rem;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent-border);
+            box-shadow: 0 0 0 3px var(--accent-subtle);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%237e8299' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.9rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 0.3rem;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Success state */
+        .form-success {
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .form-success .check {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            color: var(--accent);
+        }
+
+        .form-success h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .form-success p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .footer-name {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .footer-role {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 500;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .d1 { transition-delay: 0.1s; }
+        .d2 { transition-delay: 0.2s; }
+        .d3 { transition-delay: 0.3s; }
+        .d4 { transition-delay: 0.4s; }
+        .d5 { transition-delay: 0.5s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .portrait-wrapper { max-width: 350px; margin: 0 auto; }
+            .portrait-accent { display: none; }
+            .trust-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+            .process-steps::before { display: none; }
+            .philosophy-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .photo-frame { max-width: 500px; margin: 0 auto; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: var(--bg-secondary);
+                border-left: 1px solid var(--border);
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+                gap: 1.8rem;
+                transition: right 0.35s ease;
+            }
+
+            .nav-links.open { right: 0; }
+            .nav-toggle { display: flex; }
+            .form-row { grid-template-columns: 1fr; }
+
+            .process-steps { grid-template-columns: 1fr; gap: 2rem; }
+
+            .service-item {
+                grid-template-columns: 36px 1fr;
+                gap: 1rem;
+                padding: 1.3rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 1.2rem; }
+            .about-facts { grid-template-columns: 1fr; }
+            .contact-form-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Alvera Quin</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#trust">Why Me</a></li>
+                <li><a href="#services">What You Get</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <p class="hero-label">Book Marketing Strategist</p>
+            <div class="hero-line"></div>
+            <h1>Good books get lost every day.<br><em>Yours doesn't have to.</em></h1>
+            <p class="hero-sub">I study your book's data, find exactly where discovery breaks down, and build a strategy that connects your work with the readers already looking for it.</p>
+            <div class="hero-btn">
+                <a href="#about" class="btn-primary">See How It Works</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT + IMAGE 1 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="portrait-wrapper reveal">
+                    <div class="portrait-frame">
+                        <!-- ================================================ -->
+                        <!--  YOUR PHOTO #1                                    -->
+                        <!--  Replace everything inside .portrait-frame with:  -->
+                        <!--  <img src="Alvera.jpg" alt="Alvera Quin"> -->
+                        <!-- ================================================ -->
+                        <img src="Alvera.jpg" alt="Alvera Quin">
+                    </div>
+                    <div class="portrait-accent"></div>
+                </div>
+                <div class="about-text reveal d2">
+                    <span class="label">About</span>
+                    <h2 class="heading">I'm Alvera Quin.</h2>
+                    <p>I study the book market every single day. Rankings, reviews, categories, keywords, pricing, reader sentiment, comparable titles, algorithmic patterns. I look at all of it.</p>
+                    <p>Most authors write good books that never reach their natural audience. Not because the book isn't ready. Because the <strong>positioning is off</strong>. The categories don't match. The keywords miss. The algorithm can't connect your book to its readers.</p>
+                    <p>I find exactly where discovery breaks down and show you how to fix it. <strong>No guesswork. No hype.</strong> Just observable data and specific moves that change the trajectory.</p>
+                    <div class="about-facts">
+                        <div class="about-fact">
+                            <div class="about-fact-label">Focus</div>
+                            <div class="about-fact-value">Discovery Strategy</div>
+                        </div>
+                        <div class="about-fact">
+                            <div class="about-fact-label">Method</div>
+                            <div class="about-fact-value">Data, Not Guesswork</div>
+                        </div>
+                        <div class="about-fact">
+                            <div class="about-fact-label">Tone</div>
+                            <div class="about-fact-value">Peer to Peer</div>
+                        </div>
+                        <div class="about-fact">
+                            <div class="about-fact-label">Promise</div>
+                            <div class="about-fact-value">Always Honest</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY TRUST ME -->
+    <section class="trust" id="trust">
+        <div class="container">
+            <div class="reveal">
+                <span class="label">Why Trust Me</span>
+                <h2 class="heading">Three principles. No exceptions.</h2>
+                <p class="subtext" style="margin: 0 auto;">This is how I operate with every author, every book, every time.</p>
+            </div>
+            <div class="trust-grid">
+                <div class="trust-card reveal d1">
+                    <div class="trust-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3>Data First, Always</h3>
+                    <p>Every recommendation comes from observable signals. Review counts, ratings, rank movement, category placement, keyword gaps, reader sentiment. I never guess. I never invent numbers.</p>
+                </div>
+                <div class="trust-card reveal d2">
+                    <div class="trust-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>No Hype. No Fluff.</h3>
+                    <p>I won't promise you a bestseller. I'll show you what the data says, where discovery is broken, and what specific moves will change the outcome. Honest analysis, real strategy.</p>
+                </div>
+                <div class="trust-card reveal d3">
+                    <div class="trust-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <h3>Respect for Your Work</h3>
+                    <p>You wrote the book. You did the hard part. My job is to make sure the right readers can find it. I treat every author as a peer and every book as meaningful work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT YOU GET -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header reveal">
+                <span class="label">What You Get</span>
+                <h2 class="heading">A complete picture. A clear path forward.</h2>
+                <p class="subtext">Everything is built from your book's actual data. Nothing generic. Nothing recycled. Everything specific to your work.</p>
+            </div>
+            <div class="services-list">
+                <div class="service-item reveal d1">
+                    <div class="service-num">01</div>
+                    <div class="service-body">
+                        <h3>Full Data Analysis</h3>
+                        <p>Every signal your book sends, decoded. Ratings, reviews, rank history, category placement, keyword coverage, pricing, and reader sentiment, all mapped and analyzed.</p>
+                    </div>
+                </div>
+                <div class="service-item reveal d2">
+                    <div class="service-num">02</div>
+                    <div class="service-body">
+                        <h3>Discovery Gap Report</h3>
+                        <p>Exactly where and why readers can't find your book. Which signals are working, which are broken, and what the data says about your current visibility.</p>
+                    </div>
+                </div>
+                <div class="service-item reveal d3">
+                    <div class="service-num">03</div>
+                    <div class="service-body">
+                        <h3>Strategic Action Plan</h3>
+                        <p>Three to five specific, actionable moves designed to close the gap between where your book is and where it should be. No generic advice. Tailored to your data.</p>
+                    </div>
+                </div>
+                <div class="service-item reveal d4">
+                    <div class="service-num">04</div>
+                    <div class="service-body">
+                        <h3>Category &amp; Keyword Map</h3>
+                        <p>Precise repositioning recommendations. Which categories to target, which keywords to use, and how to align your metadata with your natural audience's search behavior.</p>
+                    </div>
+                </div>
+                <div class="service-item reveal d5">
+                    <div class="service-num">05</div>
+                    <div class="service-body">
+                        <h3>Comp Title Analysis</h3>
+                        <p>Your book's natural audience mapped through comparable titles, also-bought patterns, and genre adjacency. Know exactly who your readers are and where they browse.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="process-header reveal">
+                <span class="label">The Process</span>
+                <h2 class="heading">Simple. Thorough. Specific.</h2>
+                <p class="subtext">Four steps from first contact to a clear action plan.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step reveal d1">
+                    <div class="step-dot">1</div>
+                    <h3>Share Your Book</h3>
+                    <p>Send me your book title, Amazon link, or series details. That's all I need to start.</p>
+                </div>
+                <div class="process-step reveal d2">
+                    <div class="step-dot">2</div>
+                    <h3>Deep Research</h3>
+                    <p>I analyze every observable signal: rank, reviews, categories, keywords, pricing, comp titles, and sentiment.</p>
+                </div>
+                <div class="process-step reveal d3">
+                    <div class="step-dot">3</div>
+                    <h3>Find the Gaps</h3>
+                    <p>I identify exactly where and why discovery is breaking down. Every gap documented with data, not assumptions.</p>
+                </div>
+                <div class="process-step reveal d4">
+                    <div class="step-dot">4</div>
+                    <h3>Deliver the Strategy</h3>
+                    <p>You receive a clear, actionable breakdown with specific moves and a roadmap for improved visibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY + IMAGE 2 -->
+    <section class="philosophy">
+        <div class="container">
+            <div class="philosophy-grid">
+                <div class="philosophy-text reveal">
+                    <span class="label">Philosophy</span>
+                    <blockquote>Every book has a natural audience. My only job is to find the path between them.</blockquote>
+                    <p>I don't believe in shortcuts or tricks. I believe in understanding where readers search, what the algorithm rewards, and how a book's metadata either connects or disconnects it from the people who would love it. That's the work. It's quiet, it's specific, and it changes outcomes.</p>
+                </div>
+                <div class="reveal d2">
+                    <div class="photo-frame">
+                        <!-- ================================================ -->
+                        <!--  YOUR PHOTO #2                                    -->
+                        <!--  Replace everything inside .photo-frame with:     -->
+                        <!--  <img src="Alvera.jpg" alt="Alvera at work"> -->
+                        <!-- ================================================ -->
+                        <img src="Alvera.jpg" alt="Alvera at work">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Your readers are searching right now.<br>Let's help them find your book.</h2>
+                <p>No pressure. No obligation. Just a conversation about what the data shows.</p>
+                <a href="#contact" class="btn-primary">Start the Conversation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <span class="label">Get in Touch</span>
+                    <h2 class="heading">If this resonates, reach out.</h2>
+                    <p>Send me your book details. If I see discovery gaps worth exploring, I'll tell you exactly what the data shows.</p>
+                    <h3>Email</h3>
+                    <p><a href="mailto:alvera.quin213@gmail.com" class="contact-email">alvera.quin213@gmail.com</a></p>
+                    <h3>Response Time</h3>
+                    <p>Every message gets a response within 48 hours.</p>
+                    <h3>What Happens Next</h3>
+                    <p>I review your book data, identify any discovery gaps, and reach back with what I find. No strings attached.</p>
+                </div>
+                <div class="contact-form-card reveal d2">
+                    <form id="contactForm" action="https://formspree.io/f/xzdoalaw" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="you@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="book">Book Title or Amazon Link</label>
+                            <input type="text" id="book" name="book" placeholder="Your book title or paste the link" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="genre">Genre</label>
+                            <select id="genre" name="genre">
+                                <option value="" disabled selected>Select your genre</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Science Fiction">Science Fiction</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Mystery / Thriller">Mystery / Thriller</option>
+                                <option value="Horror">Horror</option>
+                                <option value="Literary Fiction">Literary Fiction</option>
+                                <option value="Historical Fiction">Historical Fiction</option>
+                                <option value="Young Adult">Young Adult</option>
+                                <option value="Middle Grade">Middle Grade</option>
+                                <option value="Nonfiction">Nonfiction</option>
+                                <option value="Memoir">Memoir</option>
+                                <option value="Self-Help">Self-Help</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Anything Else</label>
+                            <textarea id="message" name="message" placeholder="Optional. Tell me about your book, your goals, or anything that might help."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary form-submit" id="submitBtn">Send Message</button>
+                        <p class="form-note">Your information stays private. Always.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-name">Alvera Quin</p>
+            <p class="footer-role">Book Marketing Strategist</p>
+            <p class="footer-copy">&copy; 2025 Alvera Quin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll progress
+        const progress = document.getElementById('scrollProgress');
+        const nav = document.getElementById('nav');
+        const backBtn = document.getElementById('backToTop');
+
+        function onScroll() {
+            const top = window.scrollY;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (top / height) * 100 + '%';
+
+            nav.classList.toggle('scrolled', top > 50);
+            backBtn.classList.toggle('visible', top > 600);
+        }
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => { onScroll(); ticking = false; });
+                ticking = true;
+            }
+        });
+
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Mobile menu
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        const overlay = document.getElementById('navOverlay');
+
+        function closeMenu() {
+            toggle.classList.remove('active');
+            links.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        toggle.addEventListener('click', () => {
+            const open = links.classList.toggle('open');
+            toggle.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = open ? 'hidden' : '';
+        });
+
+        overlay.addEventListener('click', closeMenu);
+        links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form submission via Formspree AJAX
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            try {
+                const res = await fetch('https://formspree.io/f/mwvroyen', {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                const card = form.parentElement;
+
+                if (res.ok) {
+                    const name = form.querySelector('#name').value.split(' ')[0];
+                    card.innerHTML = `
+                        <div class="form-success">
+                            <div class="check">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <h3>Thank you, ${name}.</h3>
+                            <p>Your message has been received. I'll review your book details and respond within 48 hours with what the data shows.</p>
+                        </div>
+                    `;
+                } else {
+                    submitBtn.textContent = 'Something went wrong. Try again.';
+                    submitBtn.disabled = false;
+                    setTimeout(() => { submitBtn.textContent = 'Send Message'; }, 3000);
+                }
+            } catch (err) {
+                submitBtn.textContent = 'Connection error. Try again.';
+                submitBtn.disabled = false;
+                setTimeout(() => { submitBtn.textContent = 'Send Message'; }, 3000);
+            }
+        });
+
+        onScroll();
+    </script>
+
+</body>
+</html>
